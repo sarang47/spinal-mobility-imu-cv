@@ -1,0 +1,8 @@
+# Python 3.12 (64-bit) on Windows. Install with:  py -m pip install -r requirements.txt
+# Versions in use on the original PC (12 Nov 2026 study); keep them for identical results.
+sports2d==0.8.34        # Sports2D; also installs rtmlib, onnxruntime/openvino, opencv-python, and the RTMPose models on first run
+pandas==3.1.1
+numpy
+scipy
+matplotlib
+openpyxl
