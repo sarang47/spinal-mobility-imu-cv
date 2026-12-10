@@ -1,0 +1,61 @@
+SETTING UP THE 12 NOV 2026 GAIT PIPELINE ON ANOTHER WINDOWS PC
+================================================================
+
+1. INSTALL PYTHON 3.12 (64-bit) from python.org
+   - Tick "Add python.exe to PATH" during install.
+   - Check in a NEW cmd window:   py --version      -> Python 3.12.x
+
+2. COPY THE SCRIPTS
+   - Make a folder, e.g. C:\gait, and unzip gait_pipeline_v18.zip into it.
+     cd C:\gait
+     tar -xf "%USERPROFILE%\Downloads\gait_pipeline_v18.zip" -C .
+
+3. INSTALL THE PACKAGES (internet needed once; Sports2D downloads its pose models on the first run)
+     py -m pip install -r requirements.txt
+   - Check:   py -c "import Sports2D, rtmlib, pandas; print(pandas.__version__)"   -> 3.1.1
+              sports2d --help                                                     -> prints the options
+
+4. COPY THE STUDY DATA (keep these folder and file names)
+   <data folder>\
+     Qualisys\5MWT\Walk1_full.tsv            QTM export (TSV) of 5MWT trial 2
+     Qualisys\5MWT\Static3 (FINAL).tsv       static trial
+     Qualisys\TUG\Timed_up_and_go.tsv        QTM export (TSV) of the TUG
+     Shimmer_Sensor_Data\*0802*.csv, *4B38*.csv, *D201*.csv   Shimmer exports
+     Videos\Camera_1\Cam_1_5MWT_Trial_2.mp4, Cam_1_TUG.mp4
+     Videos\Camera_2\Cam_2_5MWT_Trial_2.mp4, Cam_2_TUG.mp4
+     Videos\Camera_3\Cam_3_5MWT_Trial_2.mp4
+   - The pipeline reads TSV files. If you only have .qtm files, export them to TSV in QTM first
+     (File > Export > TSV, 3D data, with marker names).
+
+5. TELL THE SCRIPTS WHERE THE DATA ARE
+   - Open data_folder.txt (in C:\gait) in Notepad and put the data folder path on the last line, e.g.
+       D:\Studies\12_Nov_2026
+   - (Or set it for one cmd window:  set GAIT_BASE=D:\Studies\12_Nov_2026)
+
+6. CHECK, THEN RUN
+     py run_whole_pipeline.py --list        every step should say "inputs OK"
+     py run_whole_pipeline.py               full run (first run 20-40 min: RTMLib and Sports2D on every video)
+   - Or double-click RUN_WHOLE_PIPELINE.bat
+   - The Sports2D message "'list' object has no attribute 'close'" at the end of a video is harmless.
+
+7. RESULTS (inside the data folder)
+     Results_5MWT_Trial_2\   Results_TUG\
+     Supervisor_Demo\index.html                       dashboard
+     Supervisor_Demo\Summary_TUG_5MWT_12Nov2026.pdf   two-page summary
+     Supervisor_Demo\Study_results_12Nov2026.xlsx     all tables
+     Supervisor_Demo\run_log.txt                      log of every step
+
+8. CHECK THE RESULTS MATCH THE ORIGINAL PC
+   Expected (12 Nov 2026 data):
+     TUG total time      Qualisys 11.62 s, camera 11.10 s, IMU 11.54 s
+     TUG camera sync     Cam1 r 0.985, Cam2 r 0.983
+     5MWT gait speed     Qualisys 1.409, cameras 1.380, IMU 1.346 m/s
+     5MWT step time      Qualisys 0.566, cameras 0.575, IMU 0.566 s
+     5MWT hip flexion R  joined cameras ICC 0.99
+   Small differences (last decimal) can come from other package versions or a GPU vs CPU pose run.
+   Larger ones: compare Supervisor_Demo\run_log.txt with the original PC's log.
+
+SETTINGS THAT ARE SPECIFIC TO THIS SESSION'S VIDEOS (only change for new recordings)
+   run_whole_pipeline.py   CAMS_5MWT: video windows and clock offsets for the 5MWT cameras
+   sports2d_tug.py         CAMS: TUG camera segments and offsets; SUBJECT_HEIGHT_M = 1.78
+   run_all_5MWT_trial2.py  OFFSETS, SCALES, SHIMMER_ANCHORS
