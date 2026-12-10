@@ -48,12 +48,12 @@ This repository contains pose-estimation pipelines (MediaPipe, RTMLib/RTMPose, S
 - Stand-and-Reach: peak shoulder flexion angle, relative reach distance, and trial-level status
 - Put-on-Socks: peak hip, knee, and trunk flexion angles across repeated trials
 
-### Camera + IMU fusion (`fusion_check.py`)
+### Camera + IMU fusion (`src/pipeline/fusion_check.py`)
 - Complementary fusion of camera and IMU trunk height (TUG transfer durations)
 - Camera-assisted calibration of IMU step length (leave-one-out)
 - Camera-assisted correction of IMU heel-strike delay
 - Weighted camera and IMU yaw rate for turning (tested, no gain)
-- Runs on the CSV outputs of the full TUG/5MWT processing pipeline (`--base` points to the data folder)
+- Runs on the outputs of the TUG/5MWT processing pipeline (`--base` points to the data folder)
 
 ## Pilot comparison
 
@@ -83,12 +83,25 @@ spinal-mobility-imu-cv/
 ├── src/
 │   ├── vision/              # Shared MediaPipe pose utilities
 │   ├── pose2sim/            # Local Pose2Sim scripts (desktop run)
-│   └── fusion/              # Camera + IMU fusion check (fusion_check.py)
+│   └── pipeline/            # TUG + 5MWT processing pipeline (Qualisys, Shimmer, Sports2D/RTMLib, fusion, reports)
 ├── data/sample/             # Sample inputs (small files only)
 ├── results/sample_outputs/  # Example outputs
 ├── requirements.txt
 └── README.md
 ```
+
+## Running the TUG + 5MWT pipeline
+
+```text
+cd src/pipeline
+py -m pip install -r requirements.txt
+# put the data folder path on the last line of data_folder.txt (or set GAIT_BASE)
+py run_whole_pipeline.py --list     # check every step's inputs
+py run_whole_pipeline.py            # full run: Qualisys, IMUs, cameras, summary report and dashboard
+py fusion_check.py                  # camera + IMU fusion check
+```
+
+The data folder must contain `Qualisys/`, `Shimmer_Sensor_Data/` and `Videos/` as described in `src/pipeline/SETUP_NEW_PC.txt`. Study data are not included in this repository.
 
 ## Data and privacy
 

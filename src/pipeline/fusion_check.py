@@ -19,9 +19,9 @@ The combined result only "improves accuracy" if its error is smaller than the be
 the two single methods.
 
 Run (Windows terminal):
-  cd path\\to\\scripts
-  py fusion_check.py --base "path\\to\\data_folder"
-  (or set the GAIT_BASE environment variable to the data folder)
+  cd C:\\gait
+  py fusion_check.py
+  py fusion_check.py --base "D:\\Studies\\12_Nov_2026"     (other data folder)
 
 Writes  <base>\\Results_Fusion\\fusion_check.xlsx  and  fusion_check_summary.csv,
 and prints the summary table.
@@ -44,7 +44,7 @@ def default_base():
         import gait_paths
         return gait_paths.base()
     except Exception:
-        return os.environ.get('GAIT_BASE', os.path.join('.', 'data'))
+        return os.environ.get('GAIT_BASE', r'D:\Studies\12_Nov_2026')
 
 def find_file(*cands):
     for c in cands:

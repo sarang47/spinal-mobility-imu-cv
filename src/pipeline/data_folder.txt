@@ -1,0 +1,3 @@
+# Put the full path of the study data folder on the next line (no quotes needed), e.g.
+# D:\Studies\12_Nov_2026
+D:\Studies\12_Nov_2026
