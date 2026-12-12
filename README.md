@@ -106,3 +106,7 @@ The data folder must contain `Qualisys/`, `Shimmer_Sensor_Data/` and `Videos/` a
 ## Data and privacy
 
 No participant video or identifiable data are stored in this repository. Sample files are small, anonymised examples only.
+
+## Author
+
+Sarang Sharma, PhD researcher, School of Computing, Engineering and Intelligent Systems, Ulster University.
